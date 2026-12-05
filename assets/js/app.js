@@ -40,15 +40,33 @@ async function buscar(termino, offset) {
     }
 
     mensaje.textContent = "";
-    const productos = datos.products.map((p) => ({
-      id: p.id,
-      title: p.title,
-      price: p.price,
-      stock: p.stock,
-      category: p.category,
-      image: p.images[0],
-    }));
-    resultado.textContent = JSON.stringify(productos, null, 2);
+
+    datos.products.forEach((p) => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const imagen = document.createElement("img");
+      imagen.src = p.images[0];
+      imagen.alt = p.title;
+      imagen.loading = "lazy";
+
+      const titulo = document.createElement("h2");
+      titulo.textContent = p.title;
+
+      const precio = document.createElement("p");
+      precio.className = "precio";
+      precio.textContent = `$${p.price}`;
+
+      const categoria = document.createElement("p");
+      categoria.textContent = `Categoría: ${p.category}`;
+
+      const stock = document.createElement("p");
+      stock.textContent = `Stock: ${p.stock} unidades`;
+
+      card.append(imagen, titulo, precio, categoria, stock);
+      resultado.appendChild(card);
+    });
+
     actualizarBotones();
   } catch (error) {
     mensaje.textContent =
