@@ -40,7 +40,15 @@ async function buscar(termino, offset) {
     }
 
     mensaje.textContent = "";
-    resultado.textContent = JSON.stringify(datos, null, 2);
+    const productos = datos.products.map((p) => ({
+      id: p.id,
+      title: p.title,
+      price: p.price,
+      stock: p.stock,
+      category: p.category,
+      image: p.images[0],
+    }));
+    resultado.textContent = JSON.stringify(productos, null, 2);
     actualizarBotones();
   } catch (error) {
     mensaje.textContent =
