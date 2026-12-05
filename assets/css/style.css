@@ -53,8 +53,13 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+button:hover:not(:disabled) {
   background: #1d4ed8;
+}
+
+button:disabled {
+  background: #9aa5b1;
+  cursor: not-allowed;
 }
 
 .mensaje {
@@ -80,4 +85,11 @@ button:hover {
 
 .resultado:empty {
   display: none;
+}
+
+.paginacion {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
 }
