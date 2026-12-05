@@ -1,11 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=S, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscador de productos</title>
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    
+  <main class="contenedor">
+    <h1>Buscador de productos</h1>
+
+    <form id="form-busqueda" class="buscador">
+      <input
+        id="campo-busqueda"
+        type="text"
+        placeholder="Ej.: phone"
+        autocomplete="off"
+        aria-label="Término de búsqueda"
+      >
+      <button type="submit">Buscar</button>
+    </form>
+
+    <p id="mensaje" class="mensaje" role="status"></p>
+    <pre id="resultado" class="resultado"></pre>
+  </main>
+
+  <script src="assets/js/app.js"></script>
 </body>
 </html>
