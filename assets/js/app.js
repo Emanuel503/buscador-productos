@@ -7,6 +7,7 @@ const btnSiguiente = document.getElementById("btn-siguiente");
 
 const API_URL = "https://dummyjson.com/products/search";
 const LIMIT = 10;
+const SIN_IMAGEN = "assets/sin-imagen.png";
 
 let terminoActual = "";
 let skip = 0;
@@ -46,9 +47,16 @@ async function buscar(termino, offset) {
       card.className = "card";
 
       const imagen = document.createElement("img");
-      imagen.src = p.images[0];
-      imagen.alt = p.title;
+      imagen.src = p.images?.[0] || SIN_IMAGEN;
+      imagen.alt = p.title || "Producto sin imagen";
       imagen.loading = "lazy";
+      imagen.addEventListener(
+        "error",
+        () => {
+          imagen.src = SIN_IMAGEN;
+        },
+        { once: true }
+      );
 
       const titulo = document.createElement("h2");
       titulo.textContent = p.title;
